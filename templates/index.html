@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BestAIProduction — Open-Source AI Media Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ── Header ──────────────────────────────────────────────────────────── -->
+  <header>
+    <div class="logo">
+      <div class="logo-icon">✦</div>
+      BestAIProduction
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="image">
+        <span class="tab-icon">🖼️</span> Images
+      </button>
+      <button class="nav-tab" data-tab="video">
+        <span class="tab-icon">🎬</span> Videos
+      </button>
+      <button class="nav-tab" data-tab="audio">
+        <span class="tab-icon">🎵</span> Audio
+      </button>
+    </nav>
+
+    <div class="header-right">
+      <span class="badge">100% Open Source</span>
+    </div>
+  </header>
+
+  <!-- ── Main ────────────────────────────────────────────────────────────── -->
+  <main>
+
+    <!-- ── Sidebar (settings swap per tab) ─────────────────────────────── -->
+    <aside class="sidebar">
+
+      <!-- ═══ IMAGE SETTINGS ═══════════════════════════════════════════════ -->
+      <div class="tab-settings" data-tab="image">
+
+        <div class="panel">
+          <div class="panel-header">Model <span class="panel-toggle">▾</span></div>
+          <div class="panel-body">
+            <div class="field">
+              <label for="model-image">Model</label>
+              <select id="model-image"></select>
+            </div>
+            <div class="model-card" id="model-desc-image">Loading…</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">Canvas <span class="panel-toggle">▾</span></div>
+          <div class="panel-body">
+            <div class="field">
+              <label for="img-width">Width <span class="value-badge" id="img-width-val">512</span></label>
+              <input type="range" id="img-width" min="256" max="1024" step="64" value="512">
+            </div>
+            <div class="field">
+              <label for="img-height">Height <span class="value-badge" id="img-height-val">512</span></label>
+              <input type="range" id="img-height" min="256" max="1024" step="64" value="512">
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">Diffusion <span class="panel-toggle">▾</span></div>
+          <div class="panel-body">
+            <div class="field">
+              <label for="img-steps">Steps <span class="value-badge" id="img-steps-val">25</span></label>
+              <input type="range" id="img-steps" min="10" max="50" step="1" value="25">
+            </div>
+            <div class="field">
+              <label for="img-guidance">CFG Scale <span class="value-badge" id="img-guidance-val">7.5</span></label>
+              <input type="range" id="img-guidance" min="1" max="20" step="0.5" value="7.5">
+            </div>
+          </div>
+        </div>
+
+        <div class="panel collapsed">
+          <div class="panel-header">Advanced <span class="panel-toggle">▾</span></div>
+          <div class="panel-body">
+            <div class="field">
+              <label for="img-seed">Seed (-1 = random)</label>
+              <input type="number" id="img-seed" value="-1" min="-1" max="4294967295">
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /image settings -->
+
+      <!-- ═══ VIDEO SETTINGS ════════════════════════════════════════════════ -->
+      <div class="tab-settings" data-tab="video" style="display:none;">
+
+        <div class="panel">
+          <div class="panel-header">Model <span class="panel-toggle">▾</span></div>
+          <div class="panel-body">
+            <div class="field">
+              <label for="model-video">Model</label>
+              <select id="model-video"></select>
+            </div>
+            <div class="model-card" id="model-desc-video">Loading…</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">Motion <span class="panel-toggle">▾</span></div>
+          <div class="panel-body">
+            <div class="field">
+              <label for="vid-frames">Frames <span class="value-badge" id="vid-frames-val">16</span></label>
+              <input type="range" id="vid-frames" min="8" max="48" step="8" value="16">
+            </div>
+            <div class="field">
+              <label for="vid-steps">Steps <span class="value-badge" id="vid-steps-val">25</span></label>
+              <input type="range" id="vid-steps" min="10" max="50" step="1" value="25">
+            </div>
+            <div class="field">
+              <label for="vid-guidance">CFG Scale <span class="value-badge" id="vid-guidance-val">7.5</span></label>
+              <input type="range" id="vid-guidance" min="1" max="20" step="0.5" value="7.5">
+            </div>
+          </div>
+        </div>
+
+        <div class="panel collapsed">
+          <div class="panel-header">Advanced <span class="panel-toggle">▾</span></div>
+          <div class="panel-body">
+            <div class="field">
+              <label for="vid-seed">Seed (-1 = random)</label>
+              <input type="number" id="vid-seed" value="-1" min="-1" max="4294967295">
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /video settings -->
+
+      <!-- ═══ AUDIO SETTINGS ════════════════════════════════════════════════ -->
+      <div class="tab-settings" data-tab="audio" style="display:none;">
+
+        <div class="panel">
+          <div class="panel-header">Model <span class="panel-toggle">▾</span></div>
+          <div class="panel-body">
+            <div class="field">
+              <label for="model-audio">Model</label>
+              <select id="model-audio"></select>
+            </div>
+            <div class="model-card" id="model-desc-audio">Loading…</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">Settings <span class="panel-toggle">▾</span></div>
+          <div class="panel-body">
+            <div class="field">
+              <label for="aud-duration">Duration (s) <span class="value-badge" id="aud-duration-val">10</span></label>
+              <input type="range" id="aud-duration" min="5" max="30" step="1" value="10">
+            </div>
+          </div>
+        </div>
+
+        <div class="panel collapsed">
+          <div class="panel-header">Advanced <span class="panel-toggle">▾</span></div>
+          <div class="panel-body">
+            <div class="field">
+              <label for="aud-seed">Seed (-1 = random)</label>
+              <input type="number" id="aud-seed" value="-1" min="-1" max="2147483647">
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /audio settings -->
+
+    </aside>
+
+    <!-- ── Content ──────────────────────────────────────────────────────── -->
+    <section class="content">
+
+      <!-- Prompt area (shared) -->
+      <div class="prompt-area">
+        <div class="prompt-row">
+          <textarea id="prompt" placeholder="Describe what you want to create…" rows="3"></textarea>
+          <button class="btn-generate" id="generate-btn" title="Ctrl+Enter to generate">
+            <div class="spinner"></div>
+            <span class="btn-label">✦ Generate</span>
+          </button>
+        </div>
+
+        <!-- Negative prompt (image only) -->
+        <div id="neg-prompt-block">
+          <span class="neg-prompt-toggle" id="neg-prompt-toggle">▼ Negative prompt</span>
+          <div id="neg-prompt-wrap">
+            <textarea id="negative_prompt" placeholder="blurry, low quality, distorted, watermark, text…" rows="2"></textarea>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill"></div>
+          </div>
+          <span class="progress-label">0%</span>
+        </div>
+      </div>
+
+      <!-- Galleries (one visible at a time) -->
+      <div class="gallery-area">
+        <div class="gallery-header">
+          <span class="gallery-title" id="gallery-title">Generated Images</span>
+          <button class="btn-clear" id="clear-btn">Clear all</button>
+        </div>
+
+        <div class="gallery-grid" id="gallery-image">
+          <div class="empty-state">
+            <div class="empty-icon">🖼️</div>
+            <div class="empty-title">Nothing generated yet</div>
+            <div class="empty-sub">Describe any scene, style, or concept and hit Generate</div>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="gallery-video" style="display:none;">
+          <div class="empty-state">
+            <div class="empty-icon">🎬</div>
+            <div class="empty-title">Nothing generated yet</div>
+            <div class="empty-sub">Describe motion, setting, and camera style</div>
+          </div>
+        </div>
+
+        <div class="gallery-grid audio-grid" id="gallery-audio" style="display:none;">
+          <div class="empty-state">
+            <div class="empty-icon">🎵</div>
+            <div class="empty-title">Nothing generated yet</div>
+            <div class="empty-sub">Describe the genre, mood, instruments, and tempo</div>
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /content -->
+
+  </main>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <button id="lightbox-close">✕</button>
+  <div id="lightbox-content"></div>
+</div>
+
+<!-- Toasts -->
+<div id="toast-container"></div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
